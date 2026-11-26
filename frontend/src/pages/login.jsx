@@ -2,17 +2,25 @@
 import { useState } from "react";
 
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [formData, setFormData] = useState({ username: "", password: "" });
+
+  function handleChange(e) {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log(formData);
+  }
 
   return (
     <div>
       <h1>Login Page</h1>
-      <input type="email" placeholder="Enter Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <br /><br />
-      <input type="password" placeholder="Enter Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-      <br /><br />
-      <button onClick={() => console.log(email, password)}>Login</button>
+      <form onSubmit={handleSubmit}>
+        <input type="text" name="username" placeholder="Enter Username"  onChange={handleChange} required /><br />
+        <input type="password" name="password" placeholder="Enter Password" onChange={handleChange} required /><br />
+        <button type="submit">Login</button>
+      </form>
     </div>
   );
 }

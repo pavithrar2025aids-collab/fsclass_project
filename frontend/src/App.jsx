@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
   import Settings from "./pages/settings";
   import Clients from "./pages/clients";
   import Calendar from "./pages/calendar";
+  import Dashboard from "./pages/dashboard";
  function App() {
   return (
       <BrowserRouter>
@@ -19,6 +20,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
          <Route path="/Settings" element={<Settings/>}/>
         <Route path="/Clients" element={<Clients/>}/>
         <Route path="/Calendar" element={<Calendar/>}/>
+           <Route path="/Dashboard" element={<Dashboard/>}/> 
        </Routes>
       </BrowserRouter>
   );
