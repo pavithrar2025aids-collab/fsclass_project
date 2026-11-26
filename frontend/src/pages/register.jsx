@@ -22,8 +22,8 @@ function Register() {
   <p>{errors.email?.message}</p>
   <input type="password" placeholder="Enter your password" {...register("password")} />
   <p>{errors.password?.message}</p>
-  <input type="number" placeholder="Enter your age" {...register("age")} />
-  <p>{errors.age?.message}</p>
+  <input type="number" placeholder="Enter your age" min="18" max="60" {...register("age")} />
+  <p>{errors.age?.message}</p> 
   <button type="submit">Submit</button>
 </form>
   );
