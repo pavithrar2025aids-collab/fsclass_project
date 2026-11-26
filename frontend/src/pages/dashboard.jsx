@@ -3,14 +3,14 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 function Dashboard() {
   const location = useLocation();
-  const [userdata, setuserdata] = useState("");
+    const [userdata, setuserdata] = useState("");
   function displaydata() {
-    setuserdata(location.state);
+       setuserdata(location.state);
     console.log(userdata);
   }
   return (
     <>
-      <button onClick={displaydata}>button</button>
+        <button onClick={displaydata}>button</button>
     </>
   );
 }
