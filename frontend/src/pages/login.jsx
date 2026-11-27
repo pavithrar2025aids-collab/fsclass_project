@@ -1,50 +1,68 @@
+
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 function Login() {
-  // const[email, setEmail] = useState("");
-  // const[password, setPassword] = useState("");
   const location = useLocation();
+
   const [logindata, setLogindata] = useState({
-    username:" ",
-    password:" "
-  })
+    username: "",
+    password: ""
+  });
+
   const navigate = useNavigate();
-  function handlechange(e){
-    e.preventDefault();
+
+  function handlechange(e) {
     setLogindata({
       ...logindata,
-      [e.target.name]:e.target.value
-  })
+      [e.target.name]: e.target.value
+    });
   }
+
   const formsubmit = (e) => {
-    const registerdata = location.state
+    const registerdata = location.state;
     e.preventDefault();
-    console.log("Login data", logindata)
-    console.log("Register data", registerdata)
-    if(logindata.username===registerdata.name && logindata.password===registerdata.password){
-      console.log("if success")
+
+    console.log("Login data", logindata);
+    console.log("Register data", registerdata);
+
+    if (registerdata && logindata.username === registerdata.name && logindata.password === registerdata.password) {
+      console.log("if success");
       navigate("/dashboard", {
         state: logindata
-      })
-    }else{
-      console.log("Inavalid crendentials")
+      });
+    } else {
+      console.log("Invalid credentials");
     }
-  }
-  return (
-    <>
-    {/* <input type="email" placeholder="Enter your email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-    <input type="password" placeholder="Enter your password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-    <button type="submit" onClick={ console.log({ email, password })}>Submit</button>
-    <button type="submit" onClick={() => print()}>Submit</button>
-    */}
-    <form onSubmit={formsubmit}>
-      <input type="text" placeholder="Enter your username" required name="username" onChange={handlechange} />
-      <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange} />
-      <button type="submit">Submit</button> 
-    </form>
-    </>
-    );
-}
+  };
 
-export default Login
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-[#281638] p-4">
+
+      <div className="w-full max-w-md bg-[#F4C2D7] p-8 rounded-xl shadow-xl">
+
+        <h1 className="text-3xl font-bold text-center text-[#281638] mb-2">
+          Login
+        </h1>
+        <form onSubmit={formsubmit} className="space-y-5">
+          <div>
+            <label className="block text-[#281638] font-medium mb-1">
+              Username
+            </label>
+            <input type="text" placeholder="Enter your username" required name="username" value={logindata.username} onChange={handlechange} className="w-full bg-white border border-[#D99AB8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#C04483] focus:border-[#C04483]" />
+          </div>
+          <div>
+            <label className="block text-[#281638] font-medium mb-1">
+              Password
+            </label>
+            <input type="password" placeholder="Enter your password" required name="password" value={logindata.password} onChange={handlechange} className="w-full bg-white border border-[#D99AB8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#C04483] focus:border-[#C04483]" />
+          </div>
+          <button type="submit" className="w-full bg-[#C04483] text-white py-3 rounded-lg font-semibold hover:bg-[#A83270] transition duration-200">
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+export default Login;
