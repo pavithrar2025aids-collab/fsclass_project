@@ -17,7 +17,9 @@ function Register() {
 
   function onSubmit1(data) {
     console.log(data);
-    navigate("/");
+    navigate("/login",{
+      state: data
+    });
   }
 
   return (

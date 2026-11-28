@@ -20,14 +20,14 @@ function Login() {
   }
 
   const formsubmit = (e) => {
-    const registerdata = location.state;
     e.preventDefault();
+    const registerdata=location.state;
 
     console.log("Login data", logindata);
     console.log("Register data", registerdata);
 
     if (registerdata && logindata.username === registerdata.name && logindata.password === registerdata.password) {
-      console.log("if success");
+      console.log("Login success");
       navigate("/dashboard", {
         state: logindata
       });

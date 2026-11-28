@@ -30,7 +30,6 @@ function App() {
       <Route path="/calendar" element={<Calendar />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/admin" element={<Admin />}>
-        
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="userDetails" element={<UserDetails />} />
         <Route path="settings" element={<AdminSettings />} />
