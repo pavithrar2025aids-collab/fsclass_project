@@ -1,7 +1,6 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-
 function Login() {
   const location = useLocation();
 
@@ -11,14 +10,12 @@ function Login() {
   });
 
   const navigate = useNavigate();
-
   function handlechange(e) {
     setLogindata({
       ...logindata,
       [e.target.name]: e.target.value
     });
   }
-
   const formsubmit = (e) => {
     e.preventDefault();
     const registerdata=location.state;
