@@ -14,7 +14,6 @@ import Admin from "./pages/Admin/adminlayout";
 import AdminDashboard from "./pages/Admin/Admindashboard";
 import UserDetails from "./pages/Admin/userdetails";
 import AdminSettings from "./pages/Admin/settings";
-
 function App() {
   return (
     <BrowserRouter>
