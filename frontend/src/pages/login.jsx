@@ -1,37 +1,41 @@
 
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import{email} from "zod";
+import API from "../components/api";
+
 function Login() {
   const location = useLocation();
 
   const [logindata, setLogindata] = useState({
-    username: "",
+    email: "",
     password: ""
   });
 
   const navigate = useNavigate();
   function handlechange(e) {
+    e.preventDefault();
     setLogindata({
       ...logindata,
       [e.target.name]: e.target.value
     });
   }
-  const formsubmit = (e) => {
+  const formsubmit = async(e) => {
     e.preventDefault();
-    const registerdata=location.state;
-
-    console.log("Login data", logindata);
-    console.log("Register data", registerdata);
-
-    if (registerdata && logindata.username === registerdata.name && logindata.password === registerdata.password) {
-      console.log("Login success")
-      navigate("/dashboard", {
-        state: logindata
-      });
-    } else {
-      console.log("Invalid credentials");
+  //  const registerdata=location.state;
+    try{
+      const response=await API.post("/api/user/login",logindata)
+      if(response.data.success=== true){
+      alert("Login successful");
+      navigate("/dashboard",{
+        state:response.data.message
+      })
     }
-  };
+  }
+  catch(error){
+    console.log(error)
+   }
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#281638] p-4">
@@ -44,9 +48,9 @@ function Login() {
         <form onSubmit={formsubmit} className="space-y-5">
           <div>
             <label className="block text-[#281638] font-medium mb-1">
-              Username
+            Email
             </label>
-            <input type="text" placeholder="Enter your username" required name="username" value={logindata.username} onChange={handlechange} className="w-full bg-white border border-[#D99AB8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#C04483] focus:border-[#C04483]" />
+            <input type="email" placeholder="Enter your email" required name="email" value={logindata.email} onChange={handlechange} className="w-full bg-white border border-[#D99AB8] rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-[#C04483] focus:border-[#C04483]" />
           </div>
           <div>
             <label className="block text-[#281638] font-medium mb-1">
