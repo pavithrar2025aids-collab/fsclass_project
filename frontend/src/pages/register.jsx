@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerschema } from "../components/formschema/registerschema";
 import { useNavigate } from "react-router-dom";
-
+import API from "../components/api";
 function Register() {
   const navigate = useNavigate();
 
@@ -15,13 +15,20 @@ function Register() {
     resolver: zodResolver(registerschema)
   });
 
-  function onSubmit1(data) {
-    console.log(data);
-    navigate("/login",{
-      state: data
-    });
+    const onSubmit1=async(data)=> {
+    console.log(data)
+    try{
+      const response=await API.post("/api/user/register", data)
+      if(response.data.success===true){
+      alert("registration success")
+      navigate("/",{
+        state:data
+      })
+      }
+    }catch(error){
+    console.log(error)
   }
-
+}
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#281638] p-4">
       <div className="w-full max-w-md bg-[#F8D7E8] p-6 rounded-lg shadow-xl">

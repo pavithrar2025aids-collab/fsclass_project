@@ -24,7 +24,7 @@ function Login() {
     console.log("Register data", registerdata);
 
     if (registerdata && logindata.username === registerdata.name && logindata.password === registerdata.password) {
-      console.log("Login success");
+      console.log("Login success")
       navigate("/dashboard", {
         state: logindata
       });
