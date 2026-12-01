@@ -37,12 +37,12 @@ const loginUser = async(req, res) =>{
     try{
         const { name, email, password, age} = req.body
         
-        if(!name || !email || !password || !age){
+       /* if(!name || !email || !password || !age){
             return res.status(400).json({
                 success:false,
                 message:"Every field required"
             })
-        }
+        } */
         const existinguser=await User.findOne({email})
         if(existinguser){
             return res.status(409).json({
@@ -66,7 +66,19 @@ const loginUser = async(req, res) =>{
 
     }
     catch(error){
-        res.status(500).json({
+         if(error.message === validationError){
+            res.status(409).json({
+            success: false,
+            message: error.message
+        })
+    }
+       if(error.code === 11000){
+            res.status(409).json({
+                success: false,
+                message: "Email exists already"
+            })
+    }
+     res.status(500).json({
             success: false,
             message: "Registraiton failed",
             data: error
