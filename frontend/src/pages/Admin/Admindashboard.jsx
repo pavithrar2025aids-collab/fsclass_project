@@ -1,10 +1,49 @@
-
-function Admindashboard() {
-  return (
+import {useEffect,useState} from "react";
+import API from "../../components/api";
+function Admindashboard(){
+  const[userdata,setUserdata]=useState([]);
+  useEffect(()=>{
+    const getdata=async()=>{
+      try{
+        const response=await API.get("/api/user/getusers");
+        if(response.data.success){
+          setUserdata(response.data.data);
+          console.log("Users fetched successfully");
+        }else{
+          console.log("Failed to fetch users");
+        }
+      }catch(error){
+        console.error(response.data.data);
+      }
+    };
+    getdata();
+  },[]);
+  return(
     <div>
-      <h2>Admin Dashboard</h2>
+      <h1>Admin Dashboard</h1>
+      <table>
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+          </tr>
+        </thead>
+        <tbody>
+          {userdata.map((user,index)=>(
+            <tr key={user._id}>
+              <td>{index+1}</td>
+              <td>{user._id}</td>
+              <td>{user.name}</td>
+              <td>{user.email}</td>
+              <td>{user.age}</td>
+            </tr>
+          ))}
+        </tbody>
+        </table>
     </div>
   );
 }
-
 export default Admindashboard;

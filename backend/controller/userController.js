@@ -1,5 +1,5 @@
 const User = require("../models/user")
-
+const bcrypt= require("bcrypt")
 const loginUser = async(req, res) =>{
     try{
         const { email, password} = req.body;
@@ -11,11 +11,13 @@ const loginUser = async(req, res) =>{
                 message: "No email exist"
             });
         }
-        if(!password){
-             return res.status(400).json({
+      
+ const validpassword = await bcrypt.compare(password, user.password)
+        if(!validpassword){
+            return res.status(400).json({
                 success:false,
-                message: "Incorrect password"
-            });
+                message:"Password Incorrect,invalid password"
+            })
         }
             return res.status(200).json({
                 success: true,
@@ -30,7 +32,7 @@ const loginUser = async(req, res) =>{
             })
         }
         catch(error){
-            console.log(response.data.user)
+            console.log(response.data.message)
         }
     }
     const registerUser = async(req, res) =>{
@@ -47,13 +49,15 @@ const loginUser = async(req, res) =>{
         if(existinguser){
             return res.status(409).json({
                 success:false,
-                message:"User already exist"
+                message:"User already exist",
+                data:error.message
             })
         }
+        const hashedpassword=await bcrypt.hash(password,10)
         const data = new User({
             name,
             email,
-            password,
+            password: hashedpassword,
             age
         })
 
@@ -61,13 +65,12 @@ const loginUser = async(req, res) =>{
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
-            data: data
         })
 
     }
     catch(error){
          if(error.message === validationError){
-            res.status(409).json({
+            res.status(400).json({
             success: false,
             message: error.message
         })
@@ -81,9 +84,23 @@ const loginUser = async(req, res) =>{
      res.status(500).json({
             success: false,
             message: "Registraiton failed",
-            data: error
+            data: error.message
         })
     }
 }
-
-module.exports = { registerUser, loginUser };
+const getusers=async(req,res)=>{
+    try{
+        const users =await User.find().select("-password")
+        res.status(200).json({
+            success:true,
+            message:"data fetched",
+            data:users
+        })
+    }catch(error){
+        res.status(500).json({
+            success:false,
+            message:error.message
+        })
+    }
+}
+module.exports = { registerUser, loginUser, getusers };

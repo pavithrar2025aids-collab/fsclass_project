@@ -28,12 +28,12 @@ function Login() {
       if(response.data.success=== true){
       alert("Login successful");
       navigate("/dashboard",{
-        state:response.data.message
+        state:response.data.data
       })
     }
   }
   catch(error){
-    console.log(error)
+    console.log(error.response.data)
    }
   }
 
