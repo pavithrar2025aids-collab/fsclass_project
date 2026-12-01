@@ -17,7 +17,7 @@ const loginUser = async(req, res) =>{
             return res.status(400).json({
                 success:false,
                 message:"Password Incorrect,invalid password"
-            })
+            });
         }
             return res.status(200).json({
                 success: true,
@@ -29,7 +29,7 @@ const loginUser = async(req, res) =>{
                    password: user.password,
                    age:user.age
                })
-            })
+            });
         }
         catch(error){
             console.log(response.data.message)
@@ -50,7 +50,6 @@ const loginUser = async(req, res) =>{
             return res.status(409).json({
                 success:false,
                 message:"User already exist",
-                data:error.message
             })
         }
         const hashedpassword=await bcrypt.hash(password,10)
@@ -65,18 +64,18 @@ const loginUser = async(req, res) =>{
         res.status(200).json({
             success: true,
             message: "Data stored successfully",
-        })
+        });
 
     }
     catch(error){
-         if(error.message === validationError){
+         if(error.name === "ValidationError"){
             res.status(400).json({
             success: false,
             message: error.message
         })
     }
        if(error.code === 11000){
-            res.status(409).json({
+          return  res.status(409).json({
                 success: false,
                 message: "Email exists already"
             })
@@ -91,13 +90,13 @@ const loginUser = async(req, res) =>{
 const getusers=async(req,res)=>{
     try{
         const users =await User.find().select("-password")
-        res.status(200).json({
+         return res.status(200).json({
             success:true,
             message:"data fetched",
             data:users
         })
     }catch(error){
-        res.status(500).json({
+       return res.status(500).json({
             success:false,
             message:error.message
         })

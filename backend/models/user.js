@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const userSchema = new mongoose.Schema({
     name: {
         type: String,
-        required:[true,"Nmae is required"],
+        required:[true,"Name is required"],
         minlength:[3,"Name should be atleast 3 characters"]
     },
     email:{
