@@ -17,14 +17,11 @@ function Dashboard() {
   }
   return(
     <>
-    {/*<div>
-     {userdata.username}
-    </div>
     <div>
+     {userdata.username}
       {userdata.password}
       <button onClick={checkendpoint}>click me</button>
-    </div>*/}
-    <button onClick={checkendpoint}>click me</button>
+    </div>
     </>
   );
 }

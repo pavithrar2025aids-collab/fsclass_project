@@ -1,9 +1,9 @@
 
-import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import{email} from "zod";
-import API from "../components/api";
-
+import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import API from '../components/api';
+import { email } from 'zod';
 function Login() {
   const location = useLocation();
 
@@ -26,13 +26,13 @@ function Login() {
     try{
       const response=await API.post("/api/user/login",logindata)
       if(response.data.success=== true){
+        localStorage.setItem("token",response.data.token)
       alert("Login successful");
       navigate("/dashboard",{
-        state:response.data.data
-      })
-    }
+      state:response.data.user
+    })
   }
-  catch(error){
+}catch(error){
     console.log(error.response.data)
    }
   }

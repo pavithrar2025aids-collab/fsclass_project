@@ -1,11 +1,12 @@
 const User = require("../models/user")
 const bcrypt= require("bcrypt")
 const jwt=require("jsonwebtoken")
+const dotenv = require("dotenv")
+dotenv.config()
 const loginUser = async(req, res) =>{
     try{
         const { email, password} = req.body;
         const user=await User.findOne({email});
-        
         if(!email){
             return res.status(400).json({
                 success:false,
