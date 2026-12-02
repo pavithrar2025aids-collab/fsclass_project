@@ -17,11 +17,12 @@ const loginUser = async(req, res) =>{
             return res.status(400).json({
                 success:false,
                 message:"Password Incorrect,invalid password"
-            });
+            })
         }
             return res.status(200).json({
                 success: true,
                 message: "Login successfull",
+               
                 user:({
                    id:user.id,
                    name:user.name,
@@ -29,10 +30,10 @@ const loginUser = async(req, res) =>{
                    password: user.password,
                    age:user.age
                })
-            });
+            })
         }
         catch(error){
-            console.log(response.data.message)
+            console.log(error.message)
         }
     }
     const registerUser = async(req, res) =>{
