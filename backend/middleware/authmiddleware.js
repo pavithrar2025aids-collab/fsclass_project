@@ -11,7 +11,8 @@ const authmiddleware=async(req,res,next)=>{
         }
         const token=authheader.split(" ")[1]
         const decoded=jwt.verify(
-            token,process.env.JWT_SECRET
+            token,
+            process.env.JWT_SECRET
         )
         const user=await User.findById(decoded.id).select("_id")
         if(!user){

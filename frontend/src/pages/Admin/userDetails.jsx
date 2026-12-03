@@ -17,9 +17,9 @@ function UserDetails() {
         setUserdata(response.data.data);
          }else{
           console.log(response.data.message);     
-           }
+         }
        }catch(error){
-      console.error(error.response.data);
+      console.error(error.response.data)
         }
       }
       getdata()

@@ -33,6 +33,7 @@ const loginUser = async(req, res) =>{
             return res.status(200).json({
                 success: true,
                 message: "Login successfull",
+                token: token,
                
                 user:({
                    id:user.id,
@@ -44,7 +45,11 @@ const loginUser = async(req, res) =>{
             });
         }
         catch(error){
-            console.log(error.message)
+            console.log(error);
+            res.status(500).json({
+                success: false,
+                message: "Login failed"
+            });
         }
     }
     const registerUser = async(req, res) =>{
