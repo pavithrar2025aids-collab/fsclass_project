@@ -3,15 +3,18 @@ import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import API from '../components/api';
-import { email } from 'zod';
+import { decode, email, jwt } from 'zod';
+import { jwtDecode } from "jwt-decode";
 function Login() {
   const location = useLocation();
-
   const [logindata, setLogindata] = useState({
     email: "",
     password: ""
   });
-
+  const[registerdata,setRegisterdata]=useState({
+    email:" ",
+    password:" "
+  })
   const navigate = useNavigate();
   function handlechange(e) {
     e.preventDefault();
@@ -23,20 +26,26 @@ function Login() {
   const formsubmit = async(e) => {
     e.preventDefault();
   //  const registerdata=location.state;
-    try{
-      const response=await API.post("/api/user/login",logindata)
-      if(response.data.success=== true){
-        localStorage.setItem("token",response.data.token)
-      alert("Login successful");
-      navigate("/dashboard",{
-      state:response.data.user
-    })
-  }
-}catch(error){
+     try{
+      const response=await API.post("/api/auth/login",logindata)
+      if(response.data.success===true){
+          localStorage.setItem("token",response.data.token)
+          const decode =jwtDecode(response.data.token)
+          console.log(decode)
+      if(decode.role==="admin"){
+          alert("login successful!")
+          navigate("/admin/Admindashboard",
+          {state:response.data.user})
+      }else{
+          alert("login successful!")
+          navigate("/dashboard",
+          {state:response.data.user})
+          }
+       }
+   } catch(error){
     console.log(error.response.data)
    }
   }
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#281638] p-4">
 

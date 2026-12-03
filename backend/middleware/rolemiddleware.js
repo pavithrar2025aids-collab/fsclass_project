@@ -1,7 +1,7 @@
 const authorizedrole = (...allowedRoles)=>{
 return (req, res, next) => {
 if(!req.user){
-    return res.user("401").json({
+    return res.status("401").json({
         success:false,
         message:"authentication required"
     })
@@ -13,7 +13,6 @@ if(!allowedRoles.includes(req.user.role)){
     })
 }
         next();
-
     }
 }
 module.exports = authorizedrole;
