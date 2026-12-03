@@ -5,5 +5,9 @@ const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole=require("../middleware/rolemiddleware");
 router.post("/register",registerUser);
 router.post("/login",loginUser);
-
+router.get("/getusers", 
+    authmiddleware,
+    authorizedrole("admin"),
+    getusers
+)
 module.exports = router;
