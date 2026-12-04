@@ -51,9 +51,7 @@ function Login() {
 
       <div className="w-full max-w-md bg-[#F4C2D7] p-8 rounded-xl shadow-xl">
 
-        <h1 className="text-3xl font-bold text-center text-[#281638] mb-2">
-          Login
-        </h1>
+        <h1 className="text-3xl font-bold text-center text-[#281638] mb-2">LOGIN</h1>
         <form onSubmit={formsubmit} className="space-y-5">
           <div>
             <label className="block text-[#281638] font-medium mb-1">
