@@ -25,6 +25,7 @@ const authmiddleware=async(req,res,next)=>{
             id:user._id,
             role:user.role
         }
+        console.log("auth middle ok")
     next();
     }catch(error){
         if(error.name==="TokenExpiredError"||error.name ==="JsonWebTokenError"){

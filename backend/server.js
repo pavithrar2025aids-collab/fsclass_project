@@ -16,7 +16,7 @@ const allowedorigins=[
 const corsOptions={
     origin:function(origin,callback){
         if(!origin){
-            return callhost(null,true)
+            return callback(null,true)
         }
         if(allowedorigins.includes(origin)){
             callback(null,true);
@@ -25,14 +25,14 @@ const corsOptions={
         }
     },
     methods:["GET","POST","PUT","DELETE","PATCH"],
-    allowedhead: ["Content type","Authorization"]
+    allowedhead: ["Content-type","Authorization"]
 }
 app.use(cors(corsOptions))
 app.use(express.json())
 
 app.use(limiter)
 app.use("/api/auth",authRoutes);
-app.use("/api/user",userRoutes);
+app.use("/api/user",limiter,userRoutes);
 app.use(errormiddleware)
 app.listen(5000,()=>{
     console.log("server is running on portal 5000")

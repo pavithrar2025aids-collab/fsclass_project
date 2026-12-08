@@ -24,7 +24,26 @@ function UserDetails() {
       }
       getdata()
    },[]);
+     const handledelete = async (userID) => {
+    try {
+      const response = await API.delete(`/api/user/delete/${userID}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success === true) {
+        alert("User deleted");
+        getdata();
+      } else {
+        console.log(response.data);
+      }
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  };
   return(
+    <>
+    {userdata.length>0?(
   <div>
        <h1>Admin Dashboard</h1>
       <table>
@@ -50,6 +69,10 @@ function UserDetails() {
       </tbody>
       </table>
     </div>
+    ):(
+      <div>No user data to display</div>
+    )}
+    </>
   );
 }
 export default UserDetails;
