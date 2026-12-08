@@ -12,7 +12,7 @@ import Calendar from "./pages/calendar";
 import Dashboard from "./pages/dashboard";
 import Admin from "./pages/Admin/adminlayout";
 import AdminDashboard from "./pages/Admin/Admindashboard";
-import UserDetails from "./pages/Admin/userdetails";
+import UserDetails from "./pages/Admin/userDetails";
 import AdminSettings from "./pages/Admin/settings";
 function App() {
   return (
