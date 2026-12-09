@@ -1,11 +1,11 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
 const jwt=require("jsonwebtoken")
-const loginUser = async(req,res)=>{
+const loginUser = async(req,res,next)=>{
 try{
     const { email, password } = req.body;
     const user = await User.findOne({ email });
-    if(!email){
+    if(!user){
     console.log("return")
     return res.status(400).json({
         success:false,
