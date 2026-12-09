@@ -11,7 +11,7 @@ const limiter=require("./middleware/ratelimitmiddleware")
 const app =express()
 app.use(cors())
 const allowedorigins=[
-     "http://localhost:5173"
+     "http://localhost:5173,https://fsclass-project-ltfm-git-main-pavithrar2025aids-collab.vercel.app/"
 ]
 const corsOptions={
     origin:function(origin,callback){
