@@ -3,7 +3,7 @@ const User=require("../models/user");
 const authmiddleware=async(req,res,next)=>{
     try{
         const authheader=req.headers.authorization;
-        if(!authheader||!authheader.startsWith("Bearer")){
+        if(!authheader||!authheader.startsWith("Bearer ")){
             return res.status(400).json({
                 success:false,
                 message:"Access denied,token required"

@@ -6,12 +6,14 @@ dotenv.config()
 connectDB()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes=require("./routes/userRoutes")
+const taskRoutes = require("./routes/taskRoutes")
 const errormiddleware=require("./middleware/Errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitmiddleware")
 const app =express()
 app.use(cors())
 const allowedorigins=[
-     "http://localhost:5173,https://fsclass-project-ltfm-git-main-pavithrar2025aids-collab.vercel.app/"
+     "http://localhost:5173",
+     "https://fsclass-project-ltfm-git-main-pavithrar2025aids-collab.vercel.app"
 ]
 const corsOptions={
     origin:function(origin,callback){
@@ -33,6 +35,7 @@ app.use(express.json())
 app.use(limiter)
 app.use("/api/auth",authRoutes);
 app.use("/api/user",limiter,userRoutes);
+app.use("/api/tasks",taskRoutes);
 app.use(errormiddleware)
 app.listen(5000,()=>{
     console.log("server is running on portal 5000")
