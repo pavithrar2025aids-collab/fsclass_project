@@ -20,19 +20,21 @@ function Tasks() {
 
     const [form, setForm] = useState(initialForm);
 
-    const token = localStorage.getItem("token");
-
-    const headers = {
-        Authorization: `Bearer ${token}`
-    };
+    // Get latest token whenever an API request is made
+    const getHeaders = () => ({
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+    });
 
     const fetchTasks = async () => {
         try {
             setLoading(true);
+
             const response = await API.get("/api/tasks", {
-                headers
+                headers: getHeaders()
             });
+
             setTasks(response.data.tasks || []);
+
         } catch (error) {
             console.log(error);
             alert(
@@ -63,15 +65,16 @@ function Tasks() {
                 await API.put(
                     `/api/tasks/${editingId}`,
                     form,
-                    { headers }
+                    { headers: getHeaders() }
                 );
 
                 alert("Task updated successfully");
+
             } else {
                 await API.post(
                     "/api/tasks",
                     form,
-                    { headers }
+                    { headers: getHeaders() }
                 );
 
                 alert("Task created successfully");
@@ -121,7 +124,7 @@ function Tasks() {
 
         try {
             await API.delete(`/api/tasks/${id}`, {
-                headers
+                headers: getHeaders()
             });
 
             setTasks((previousTasks) =>

@@ -27,17 +27,25 @@ const authmiddleware=async(req,res,next)=>{
         }
         console.log("auth middle ok")
     next();
-    }catch(error){
-        if(error.name==="TokenExpiredError"||error.name ==="JsonWebTokenError"){
-            return res.status(401).json({
-                success:false,
-                message:"invalid or expired token"
-            })
-        }
-        return res.status(500).json({
-            success:false,
-            message:"Authentication failed"
-        })
     }
+     catch (error) {
+    console.log("JWT ERROR NAME:", error.name);
+    console.log("JWT ERROR MESSAGE:", error.message);
+
+    if (
+        error.name === "TokenExpiredError" ||
+        error.name === "JsonWebTokenError"
+    ) {
+        return res.status(401).json({
+            success: false,
+            message: "invalid or expired token"
+        });
+    }
+
+    return res.status(500).json({
+        success: false,
+        message: "Authentication failed"
+    });
+}
 }
 module.exports= authmiddleware

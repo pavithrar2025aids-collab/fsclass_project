@@ -40,6 +40,13 @@ const taskSchema = new mongoose.Schema({
         default: null
     },
 
+    // Connect Task with Project using MongoDB ID
+    projectId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Project",
+        default: null
+    },
+
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",

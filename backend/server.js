@@ -7,7 +7,8 @@ connectDB()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes=require("./routes/userRoutes")
 const taskRoutes = require("./routes/taskRoutes")
-const teamRoutes = require("./routes/teamRoutes");
+const teamRoutes = require("./routes/teamRoutes")
+const projectRoutes = require("./routes/projectRoutes");
 const errormiddleware=require("./middleware/Errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitmiddleware")
 const app =express()
@@ -38,6 +39,7 @@ app.use("/api/auth",authRoutes);
 app.use("/api/user",limiter,userRoutes);
 app.use("/api/tasks",taskRoutes);
 app.use("/api/teams", teamRoutes);
+app.use("/api/projects", projectRoutes);
 app.use(errormiddleware)
 app.listen(5000,()=>{
     console.log("server is running on portal 5000")

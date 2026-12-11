@@ -8,23 +8,23 @@ const {
     getTeamById,
     updateTeam,
     deleteTeam
-} = require("../controllers/teamController");
+} = require("../controller/teamController");
 
 const authmiddleware = require("../middleware/authmiddleware");
 
-// Create a team
+// Create team
 router.post("/", authmiddleware, createTeam);
 
 // Get all teams
 router.get("/", authmiddleware, getTeams);
 
-// Get a single team
+// Get team by ID
 router.get("/:id", authmiddleware, getTeamById);
 
-// Update a team
+// Update team
 router.put("/:id", authmiddleware, updateTeam);
 
-// Delete a team
+// Delete team
 router.delete("/:id", authmiddleware, deleteTeam);
 
 module.exports = router;
